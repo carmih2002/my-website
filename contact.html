@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>יצירת קשר</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container inner">
+    <div class="brand">
+      <div class="brand-badge"></div>
+      <span>האתר שלי</span>
+    </div>
+
+    <nav class="navlinks">
+      <a href="index.html">דף הבית</a>
+      <a href="contact.html" class="active">יצירת קשר</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="card pad">
+      <h1>יצירת קשר</h1>
+      <p>השאר הודעה ואחזור אליך בהקדם.</p>
+
+      <form id="contactForm" class="form" novalidate>
+        <div class="field">
+          <label for="email">האימייל שלך</label>
+          <input class="input" id="email" type="email" name="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="message">ההודעה שלך</label>
+          <textarea class="textarea" id="message" name="message" placeholder="כתוב כאן..." required></textarea>
+        </div>
+
+        <button class="btn primary" type="submit">שלח</button>
+        <div class="status" id="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="footer-space"></div>
+
+<script>
+  const FORM_ENDPOINT = "https://formspree.io/f/xzdzbrnz";
+
+  const form = document.getElementById("contactForm");
+  const statusEl = document.getElementById("status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusEl.textContent = "שולח...";
+
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+
+    if (!email || !message) {
+      statusEl.textContent = "נא למלא אימייל והודעה.";
+      return;
+    }
+
+    try {
+      const formData = new FormData(form);
+
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: formData,
+        headers: { "Accept": "application/json" }
+      });
+
+      if (res.ok) {
+        window.location.href = "thankyou.html";
+      } else {
+        statusEl.textContent = "משהו השתבש בשליחה. נסה שוב.";
+      }
+    } catch {
+      statusEl.textContent = "שגיאת רשת. בדוק חיבור ונסה שוב.";
+    }
+  });
+</script>
+
+</body>
+</html>
+
